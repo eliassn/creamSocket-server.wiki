@@ -388,10 +388,10 @@ server.on('notification', (socket, notification) => { /\* ... \*/ });// Clientcl
 Contributions are welcome! To contribute to **CreamSocket-Server**, please follow these guidelines:
 
 1.  Click the "Fork" button at the top-right corner of the repository page to create your own copy.
-2.  bashCopier le codegit clone https://github.com/yourusername/cream-socket-server.gitcd cream-socket-server
-3.  bashCopier le codegit checkout -b feature/your-feature-name
-4.  bashCopier le codegit commit -m "Add your descriptive commit message"
-5.  bashCopier le codegit push origin feature/your-feature-name
+2.  Copier le code git clone https://github.com/eliassn/creamsocket-server.gitcd creamsocket-server
+3.  Copier le code git checkout -b feature/your-feature-name 
+4.  Copier le code  git commit -m "Add your descriptive commit message" 
+5.  Copier le code h git push origin feature/your-feature-name 
 6.  Navigate to the original repository and click on "Compare & pull request" to submit your changes for review.
 
 ## License
