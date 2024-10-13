@@ -40,7 +40,8 @@
 
 To use **CreamSocket-Server** in your project, follow these steps:
 
-1.  ```bash
+1.  
+```bash
 npm install creamsocket-server
 ```
 
