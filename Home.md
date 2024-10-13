@@ -40,8 +40,7 @@
 
 To use **CreamSocket-Server** in your project, follow these steps:
 
-1.  Copier le code 
-```bash
+1.  ```bash
 npm install creamsocket-server
 ```
 
@@ -53,27 +52,22 @@ Here's a quick guide to set up and run a CreamSocketServer.
 ### 1\. Import the Server Class
 
 
-
-Copier le code
 ```javascript 
 import { CreamSocketServer } from 'creamsocket-server';
 ```
 
 ### 2\. Initialize the Server
 
-Copier le code
 ```javascript
 const server = new CreamSocketServer({ port: 8080, host: 'localhost' });`
 ```
 ### 3\. Set Up Event Listeners
 
-Copier le code
 ```javascript
 server.on('listening', () => {    console.log('Server is listening on localhost:8080');  });  server.on('connection', (socket) => {    console.log('New client connected.');    socket.on('message', (msg) => {      console.log('Received message from client:', msg);      // Echo the message back to the client      server.sendMessage(socket, `Server echo: ${msg}`);    });    socket.on('notification', (notification) => {      console.log('Received notification from client:', notification);      // Optionally, broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });``
 ```
 ### 4\. Start the Server
 
-Copier le code
 ```javascript
 server.start();`
 ```
@@ -92,7 +86,6 @@ Creates a new instance of the CreamSocketServer.
     -   host (string, optional): The host address the server binds to. Defaults to 'localhost'.
 **Example:**
 
-Copier le code
 ```javascript
 const server = new CreamSocketServer({ port: 8080, host: 'localhost' });
 ```
@@ -104,7 +97,6 @@ Starts the WebSocket server, making it listen for incoming connections.
 
 **Example:**
 
-Copier le code
 ```javascript
 server.start();
 ```
@@ -114,7 +106,6 @@ Stops the WebSocket server, closing all active connections.
 
 **Example:**
 
-Copier le code
 ```javascript
 server.stop();
 ```
@@ -128,7 +119,6 @@ Sends a text message to a specific client.
     -   message (string): The message to send.
 **Example:**
 
-Copier le code
 ```javascript
 server.sendMessage(clientSocket, 'Hello, Client!');
 ```
@@ -142,7 +132,6 @@ Sends a notification to a specific client.
     -   notification (string): The notification to send.
 **Example:**
 
-Copier le code
 ```javascript
 server.sendNotification(clientSocket, 'You have a new alert!');`
 ```
@@ -154,7 +143,6 @@ Broadcasts a text message to all connected clients.
     -   message (string): The message to broadcast.
 **Example:**
 
-Copier le code
 ```javascript
 server.broadcast('Server will undergo maintenance at midnight.');`
 ```
@@ -165,7 +153,6 @@ Broadcasts a notification to all connected clients.
 -   **Parameters:**
     -   notification (string): The notification to broadcast.
 **Example:**
-Copier le code
 ```javascript
 server.broadcastNotification('New version available!');
 ```
@@ -176,13 +163,11 @@ server.broadcastNotification('New version available!');
 Emitted when the server starts listening for connections.
 
 **Listener Signature:**
-Copier le code
 ```javascript
 () => void
 ```
 **Example:**
 
-Copier le code
 ```javascript
 server.on('listening', () => {    console.log('Server is now listening for connections.');  });`
 ```
@@ -194,12 +179,10 @@ Emitted when a new client connects to the server.
     -   socket (Socket): The connected client's socket.
 **Listener Signature:**
 
-Copier le code
 ```javascript
 (socket: Socket) => void`
 ```
 **Example:**
-Copier le code
 ```javascript
 server.on('connection', (socket) => {    console.log('A new client has connected.');  });
 ```
@@ -212,12 +195,10 @@ Emitted when a message is received from a client.
     -   message (string): The received message.
 **Listener Signature:**
 
-Copier le code
 ```javascript
 (socket: Socket, message: string) => void
 ```
 **Example:**
-Copier le code
 ```javascript
 server.on('message', (socket, message) => {    console.log(`Message from client: ${message}`);  });
 ```
@@ -230,13 +211,11 @@ Emitted when a notification is received from a client.
     -   notification (string): The received notification.
 **Listener Signature:**
 
-Copier le code
 ```javascript
 (socket: Socket, notification: string) => void
 ```
 **Example:**
 
-Copier le code
 ```javascript
 server.on('notification', (socket, notification) => {    console.log(`Notification from client: ${notification}`);  });
 ```
@@ -248,13 +227,11 @@ Emitted when a client disconnects from the server.
     -   socket (Socket): The disconnected client's socket.
 **Listener Signature:**
 
-Copier le code
 ```javascript
 (socket: Socket) => void
 ```
 
 **Example:**
-Copier le code
 ```javascript
 server.on('disconnection', (socket) => {    console.log('A client has disconnected.');  });
 ```
@@ -265,14 +242,12 @@ Emitted when the server is closed.
 
 **Listener Signature:**
 
-Copier le code
 ```javascript
 () => void
 ```
 
 **Example:**
 
-Copier le code
 ```javascript
 server.on('close', () => {    console.log('Server has been shut down.');  });
 ```
@@ -281,13 +256,11 @@ server.on('close', () => {    console.log('Server has been shut down.');  });
 
 ### Basic Server Setup
 
-Copier le code
 ```javascript
 // server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080, host: 'localhost' });  server.on('listening', () => {    console.log('Server is listening on localhost:8080');  });  server.on('connection', (socket) => {    console.log('New client connected.');    socket.on('message', (msg) => {      console.log('Received message from client:', msg);      // Echo the message back to the client      server.sendMessage(socket, `Server echo: ${msg}`);    });    socket.on('notification', (notification) => {      console.log('Received notification from client:', notification);      // Optionally, broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
 ```
 **Running the Server:**
 
-Copier le code
 ```javascript
 node server.js
 ```
@@ -296,13 +269,11 @@ node server.js
 
 Notifications allow clients to send important alerts or updates without using standard message frames. Here's how to handle notifications on the server side.
 
-Copier le code
 ```javascript
 // server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Handle the notification (e.g., log it, trigger an action)      // Optionally, respond with a notification      server.sendNotification(socket, 'Notification received.');    });    // Send a notification to the client    server.sendNotification(socket, 'Welcome to CreamSocketServer!');  });  server.start();
 ```
 
 **Client Sending a Notification:**
-Copier le code
 ```javascript
 // client.js  import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
 ```
@@ -315,25 +286,21 @@ Copier le code
 
 **Server-Side Implementation:**
 
-Copier le code
 ```javascript
 // server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    // Listen for notifications from clients    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
 ```
 
 **Client-Side Implementation:**
 
-Copier le code
 ```javascript
 // client.js  import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
 ```
 
 **Expected Output:**
 
--   Copier le code
 ```javascript
 Server is listening on port 8080Client connected.Received notification: Client has joined the chat.
 ```
--   Copier le code
 ```javascript
 Connected to server.Received notification from server: Broadcast: Client has joined the chat.
 ```
@@ -347,10 +314,10 @@ Connected to server.Received notification from server: Broadcast: Client has joi
 
 **Solution:**
 
--   Copier le code
 ```bash
 npm install --save-dev @types/node
--   Ensure your tsconfig.json includes the Node.js type definitions.jsonCopier le code{ "compilerOptions": { "target": "ES6", "module": "ESNext", "strict": true, "esModuleInterop": true, "skipLibCheck": true, "forceConsistentCasingInFileNames": true, "types": \["node"\] }, "include": \["src/\*\*/\*"\], "exclude": \["node\_modules"\]}
+-   Ensure your tsconfig.json includes the Node.js type definitions.json 
+{ "compilerOptions": { "target": "ES6", "module": "ESNext", "strict": true, "esModuleInterop": true, "skipLibCheck": true, "forceConsistentCasingInFileNames": true, "types": \["node"\] }, "include": \["src/\*\*/\*"\], "exclude": \["node\_modules"\]}
 ```
 #### 2\. **'this' is Undefined in Event Callbacks**
 
@@ -393,10 +360,10 @@ server.on('notification', (socket, notification) => { /\* ... \*/ });// Clientcl
 Contributions are welcome! To contribute to **CreamSocket-Server**, please follow these guidelines:
 
 1.  Click the "Fork" button at the top-right corner of the repository page to create your own copy.
-2.  Copier le code git clone https://github.com/eliassn/creamsocket-server.gitcd creamsocket-server
-3.  Copier le code git checkout -b feature/your-feature-name 
-4.  Copier le code  git commit -m "Add your descriptive commit message" 
-5.  Copier le code h git push origin feature/your-feature-name 
+2.   git clone https://github.com/eliassn/creamsocket-server.gitcd creamsocket-server
+3.   git checkout -b feature/your-feature-name 
+4.   git commit -m "Add your descriptive commit message" 
+5.   git push origin feature/your-feature-name 
 6.  Navigate to the original repository and click on "Compare & pull request" to submit your changes for review.
 
 ## License
