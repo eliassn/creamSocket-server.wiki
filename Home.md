@@ -358,9 +358,14 @@ npm install --save-dev @types/node
 
 **Solution:**
 
--   Arrow functions inherit the this context from their enclosing scope.javascriptCopier le codethis.socket.on('data', (data) => this.\_handleData(data));
--   Alternatively, bind the method to the class instance.javascriptCopier le codethis.socket.on('data', this.\_handleData.bind(this));
-
+-   Arrow functions inherit the this context from their enclosing scope.
+```javascript
+this.socket.on('data', (data) => this.\_handleData(data));
+```
+-   Alternatively, bind the method to the class instance.
+```javascript
+this.socket.on('data', this.\_handleData.bind(this));
+```
 #### 3\. **TypeScript Declaration Mismatch**
 
 **Issue:** TypeScript reports mismatches between the implementation and the declaration files.
@@ -377,7 +382,7 @@ npm install --save-dev @types/node
 **Solution:**
 
 -   Both server and client should agree on the opcodes used for different frame types (e.g., 0x2 for notifications).
--   Confirm that event listeners for 'notification' are correctly set up on both ends.javascriptCopier le code
+-   Confirm that event listeners for 'notification' are correctly set up on both ends.
 ```javascript
 server.on('notification', (socket, notification) => { /\* ... \*/ });// Clientclient.on('notification', (notification) => { /\* ... \*/ });
 ```
