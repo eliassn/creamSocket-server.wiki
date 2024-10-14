@@ -358,6 +358,7 @@ this.socket.on('data', this.\_handleData.bind(this));
 -   Confirm that event listeners for 'notification' are correctly set up on both ends.
 ```javascript
 server.on('notification', (socket, notification) => { /\* ... \*/ });
+```
 ```javascript
 // Client
 client.on('notification', (notification) => { /\* ... \*/ });
