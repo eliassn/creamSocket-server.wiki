@@ -278,7 +278,8 @@ import { CreamSocketServer } from 'creamsocket-server';  const server = new Crea
 
 **Client Sending a Notification:**
 ```javascript
-// client.js  import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
+// client.js 
+ import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
 ```
 
 ## Advanced Features
@@ -297,7 +298,8 @@ import { CreamSocketServer } from 'creamsocket-server';  const server = new Crea
 **Client-Side Implementation:**
 
 ```javascript
-// client.js  import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
+// client.js  
+import { CreamSocketClient } from 'creamsocket-client';  const client = new CreamSocketClient({    host: 'localhost',    port: 8080,    path: '/',  });  client.on('open', () => {    console.log('Connected to server.');    // Send a notification to the server    client.sendNotification('Client has joined the chat.');  });  client.on('notification', (notification) => {    console.log('Received notification from server:', notification);  });  client.connect();
 ```
 
 **Expected Output:**
@@ -355,7 +357,10 @@ this.socket.on('data', this.\_handleData.bind(this));
 -   Both server and client should agree on the opcodes used for different frame types (e.g., 0x2 for notifications).
 -   Confirm that event listeners for 'notification' are correctly set up on both ends.
 ```javascript
-server.on('notification', (socket, notification) => { /\* ... \*/ });// Clientclient.on('notification', (notification) => { /\* ... \*/ });
+server.on('notification', (socket, notification) => { /\* ... \*/ });
+```javascript
+// Client
+client.on('notification', (notification) => { /\* ... \*/ });
 ```
 -   Add console logs within \_encodeFrame and \_decodeFrame methods to verify that frames are correctly processed.
 
