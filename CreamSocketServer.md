@@ -258,7 +258,8 @@ server.on('close', () => {    console.log('Server has been shut down.');  });
 ### Basic Server Setup
 
 ```javascript
-// server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080, host: 'localhost' });  server.on('listening', () => {    console.log('Server is listening on localhost:8080');  });  server.on('connection', (socket) => {    console.log('New client connected.');    socket.on('message', (msg) => {      console.log('Received message from client:', msg);      // Echo the message back to the client      server.sendMessage(socket, `Server echo: ${msg}`);    });    socket.on('notification', (notification) => {      console.log('Received notification from client:', notification);      // Optionally, broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
+// server.js  
+import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080, host: 'localhost' });  server.on('listening', () => {    console.log('Server is listening on localhost:8080');  });  server.on('connection', (socket) => {    console.log('New client connected.');    socket.on('message', (msg) => {      console.log('Received message from client:', msg);      // Echo the message back to the client      server.sendMessage(socket, `Server echo: ${msg}`);    });    socket.on('notification', (notification) => {      console.log('Received notification from client:', notification);      // Optionally, broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
 ```
 **Running the Server:**
 
@@ -271,7 +272,8 @@ node server.js
 Notifications allow clients to send important alerts or updates without using standard message frames. Here's how to handle notifications on the server side.
 
 ```javascript
-// server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Handle the notification (e.g., log it, trigger an action)      // Optionally, respond with a notification      server.sendNotification(socket, 'Notification received.');    });    // Send a notification to the client    server.sendNotification(socket, 'Welcome to CreamSocketServer!');  });  server.start();
+// server.js  
+import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Handle the notification (e.g., log it, trigger an action)      // Optionally, respond with a notification      server.sendNotification(socket, 'Notification received.');    });    // Send a notification to the client    server.sendNotification(socket, 'Welcome to CreamSocketServer!');  });  server.start();
 ```
 
 **Client Sending a Notification:**
@@ -288,7 +290,8 @@ Notifications allow clients to send important alerts or updates without using st
 **Server-Side Implementation:**
 
 ```javascript
-// server.js  import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    // Listen for notifications from clients    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
+// server.js 
+ import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    // Listen for notifications from clients    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });  server.start();
 ```
 
 **Client-Side Implementation:**
