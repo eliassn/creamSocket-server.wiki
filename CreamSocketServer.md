@@ -294,7 +294,7 @@ Notifications allow clients to send important alerts or updates without using st
 
 ```javascript
 // server.js  
-import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Handle the notification (e.g., log it, trigger an action)      // Optionally, respond with a notification      server.sendNotification(socket, 'Notification received.');    });    // Send a notification to the client    server.sendNotification(socket, 'Welcome to CreamSocketServer!');  });  server.start();
+import { CreamSocketServer } from 'creamsocket-server';  const server = new CreamSocketServer({ port: 8080 });  server.on('listening', () => {    console.log('Server is listening on port 8080');  });  server.on('connection', (socket) => {    console.log('Client connected.');    socket.on('notification', (notification) => {      console.log('Received notification:', notification);      // Handle the notification (e.g., log it, trigger an action)      // Optionally, respond with a notification      server.sendNotification(socket, { type: 'info', message: 'Notification received.' });        });    // Send a notification to the client    server.sendNotification(socket, server.sendNotification(socket, { type: 'info', message: 'Notification received.' });  server.start();
 ```
 
 **Client Sending a Notification:**
