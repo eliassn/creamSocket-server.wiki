@@ -44,7 +44,8 @@ Add the following code to `models/Message.js`:
 
 ```javascript
 // models/Message.js 
-const mongoose = require('mongoose');  const messageSchema = new mongoose.Schema({     content: {         type: String,         required: true,     },     createdAt: {         type: Date,         default: Date.now,     }, });  const Message = mongoose.model('Message', messageSchema); 
+const mongoose = require('mongoose');  const messageSchema = new mongoose.Schema({ content: { type: String, required: true, },     createdAt: { type: Date, default: Date.now, }, }); 
+ const Message = mongoose.model('Message', messageSchema); 
  module.exports = Message;`
 ```
 #### Step 3: Implement the Server Logic
@@ -54,7 +55,11 @@ Add the following code to `server.js`:
 ```javascript
 
 // server.js 
-const express = require('express'); const mongoose = require('mongoose'); const { CreamSocketServer } = require('creamsocket-server'); const Message = require('./models/Message'); require('dotenv').config();  const app = express(); const PORT = process.env.PORT || 8080;  // Middleware to parse JSON app.use(express.json());  // MongoDB connection mongoose.connect(process.env.MONGODB_URI, {     useNewUrlParser: true,     useUnifiedTopology: true, });  // Serve static files from the public directory app.use(express.static('public'));  // Create a CreamSocket server const server = new CreamSocketServer({ port: PORT, host: 'localhost' });  server.on('listening', () => {     console.log(`Server is running on port ${PORT}`); });  server.on('connection', (socket) => {     console.log('New client connected');      // Send the saved messages to the newly connected client     Message.find().sort({ createdAt: -1 }).limit(50).then((messages) => {         socket.send({ type: 'initialMessages', messages });     });      socket.on('message', (message) => {         console.log('Received message:', message);          // Save the message to the database         const newMessage = new Message({ content: message.content });         newMessage.save().then(() => {             // Broadcast the message to all connected clients             server.broadcast(message);         });     });      socket.on('disconnection', () => {         console.log('Client disconnected');     }); });  // Start the server server.start();
+const express = require('express'); const mongoose = require('mongoose'); const { CreamSocketServer } = require('creamsocket-server'); const Message = require('./models/Message'); require('dotenv').config();  const app = express(); const PORT = process.env.PORT || 8080;  // Middleware to parse JSON app.use(express.json());  // MongoDB connection mongoose.connect(process.env.MONGODB_URI, {     useNewUrlParser: true,     useUnifiedTopology: true, });  // Serve static files from the public directory app.use(express.static('public'));  // Create a CreamSocket server const server = new CreamSocketServer({ port: PORT, host: 'localhost' });  server.on('listening', () => {     console.log(`Server is running on port ${PORT}`); });  server.on('connection', (socket) => {     console.log('New client connected');      // Send the saved messages to the newly connected client     Message.find().sort({ createdAt: -1 }).limit(50).then((messages) => {         socket.send({ type: 'initialMessages', messages });     });      socket.on('message', (message) => {         console.log('Received message:', message);          // Save the message to the database         const newMessage = new Message({ content: message.content });         newMessage.save().then(() => { // Broadcast the message to all connected clients  
+server.broadcast(message);  });});
+ socket.on('disconnection', () => { console.log('Client disconnected');}); });  
+// Start the serve
+ server.start();
 ```
 ### 3\. Create the Client
 
