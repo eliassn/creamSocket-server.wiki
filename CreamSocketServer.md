@@ -60,12 +60,31 @@ import { CreamSocketServer } from 'creamsocket-server';
 ### 2\. Initialize the Server
 
 ```javascript
-const server = new CreamSocketServer({ port: 8080, host: 'localhost' });`
+const server = new CreamSocketServer({ port: 8080, host: 'localhost', format: 'json' });
 ```
 ### 3\. Set Up Event Listeners
 
 ```javascript
-server.on('listening', () => {    console.log('Server is listening on localhost:8080');  });  server.on('connection', (socket) => {    console.log('New client connected.');    socket.on('message', (msg) => {      console.log('Received message from client:', msg);      // Echo the message back to the client      server.sendMessage(socket, `Server echo: ${msg}`);    });    socket.on('notification', (notification) => {      console.log('Received notification from client:', notification);      // Optionally, broadcast the notification to all clients      server.broadcastNotification(`Broadcast: ${notification}`);    });  });``
+server.on('listening', () => {
+  console.log('Server is listening on localhost:8080');
+});
+
+server.on('connection', (socket) => {
+  console.log('New client connected.');
+
+  socket.on('message', (msg) => {
+    console.log('Received message from client:', msg);
+    // Echo the message back to the client
+    server.sendMessage(socket, `Server echo: ${msg}`);
+  });
+
+  socket.on('notification', (notification) => {
+    console.log('Received notification from client:', notification);
+    // Optionally, broadcast the notification to all clients
+    server.broadcastNotification(`Broadcast: ${notification}`);
+  });
+});
+
 ```
 ### 4\. Start the Server
 
@@ -85,10 +104,11 @@ Creates a new instance of the CreamSocketServer.
 -   **CreamSocketServerOptions:**
     -   port (number): The port number the server listens on.
     -   host (string, optional): The host address the server binds to. Defaults to 'localhost'.
+    -   format (string, optional): The message format, either 'json' or 'binary'. Defaults to 'json'.
 **Example:**
 
 ```javascript
-const server = new CreamSocketServer({ port: 8080, host: 'localhost' });
+const server = new CreamSocketServer({ port: 8080, host: 'localhost', format: 'json' });
 ```
 ### Methods
 
@@ -117,11 +137,11 @@ Sends a text message to a specific client.
 
 -   **Parameters:**
     -   socket (Socket): The target client's socket.
-    -   message (string): The message to send.
+    -   message (string | object): The message to send.
 **Example:**
 
 ```javascript
-server.sendMessage(clientSocket, 'Hello, Client!');
+server.sendMessage(clientSocket, { text: 'Hello, Client!' });
 ```
 
 #### sendNotification(socket: Socket, notification: string): void
@@ -130,32 +150,33 @@ Sends a notification to a specific client.
 
 -   **Parameters:**
     -   socket (Socket): The target client's socket.
-    -   notification (string): The notification to send.
+    -   notification (string|object): The notification to send.
 **Example:**
 
 ```javascript
-server.sendNotification(clientSocket, 'You have a new alert!');`
+server.sendNotification(clientSocket, { type: 'alert', message: 'You have a new alert!' });
 ```
-#### broadcast(message: string): void
+#### broadcast(message: string|object): void
 
 Broadcasts a text message to all connected clients.
 
 -   **Parameters:**
-    -   message (string): The message to broadcast.
+    -   message (string|object): The message to broadcast.
 **Example:**
 
 ```javascript
-server.broadcast('Server will undergo maintenance at midnight.');`
+server.broadcast({text:'Server will undergo maintenance at midnight.'});
 ```
 #### broadcastNotification(notification: string): void
 
 Broadcasts a notification to all connected clients.
 
 -   **Parameters:**
-    -   notification (string): The notification to broadcast.
+    -   notification (string|object): The notification to broadcast.
 **Example:**
 ```javascript
-server.broadcastNotification('New version available!');
+server.broadcastNotification({ type: 'update', message: 'New version available!' });
+
 ```
 ### Events
 
@@ -197,7 +218,7 @@ Emitted when a message is received from a client.
 **Listener Signature:**
 
 ```javascript
-(socket: Socket, message: string) => void
+(socket: Socket, message: string|object) => void
 ```
 **Example:**
 ```javascript
@@ -209,11 +230,11 @@ Emitted when a notification is received from a client.
 
 -   **Parameters:**
     -   socket (Socket): The client's socket.
-    -   notification (string): The received notification.
+    -   notification (string|object): The received notification.
 **Listener Signature:**
 
 ```javascript
-(socket: Socket, notification: string) => void
+(socket: Socket, notification: string|object) => void
 ```
 **Example:**
 
