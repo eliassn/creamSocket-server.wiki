@@ -77,7 +77,21 @@ touch index.html
 Add the following code to `index.html`:
 
 ```html
-<!DOCTYPE html> <html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Chat App</title>     <style>         body { font-family: Arial, sans-serif; }         #messages { height: 400px; overflow-y: scroll; border: 1px solid #ccc; margin-bottom: 10px; }         .message { margin: 5px; padding: 5px; border: 1px solid #ddd; border-radius: 5px; }     </style> </head> <body>     <h1>Chat App</h1>     <div id="messages"></div>     <input type="text" id="messageInput" placeholder="Type a message..." />     <button id="sendButton">Send</button>      <script src="https://cdnjs.cloudflare.com/ajax/libs/creamsocket-client/1.0.0/creamsocket-client.min.js"></script>     <script>         const messagesDiv = document.getElementById('messages');         const messageInput = document.getElementById('messageInput');         const sendButton = document.getElementById('sendButton');          const client = new CreamSocketClient({ host: 'localhost', port: 8080 });          client.connect();          // Listen for messages from the server         client.on('message', (message) => {             displayMessage(message.content);         });          // Listen for initial messages         client.on('initialMessages', (data) => {             data.messages.forEach(msg => displayMessage(msg.content));         });          // Send a message when the button is clicked         sendButton.addEventListener('click', () => {             const messageContent = messageInput.value;             if (messageContent) {                 client.sendMessage({ content: messageContent });                 messageInput.value = ''; // Clear input field             }         });          // Function to display messages         function displayMessage(content) {             const messageDiv = document.createElement('div');             messageDiv.className = 'message';             messageDiv.textContent = content;             messagesDiv.appendChild(messageDiv);             messagesDiv.scrollTop = messagesDiv.scrollHeight; // Scroll to the bottom         }     </script> </body> </html>
+<!DOCTYPE html> <html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Chat App</title>     <style>         body { font-family: Arial, sans-serif; }         #messages { height: 400px; overflow-y: scroll; border: 1px solid #ccc; margin-bottom: 10px; }         .message { margin: 5px; padding: 5px; border: 1px solid #ddd; border-radius: 5px; }     </style> </head> <body>     <h1>Chat App</h1>     <div id="messages"></div>     <input type="text" id="messageInput" placeholder="Type a message..." />     <button id="sendButton">Send</button>      <script src="https://cdnjs.cloudflare.com/ajax/libs/creamsocket-client/1.0.0/creamsocket-client.min.js"></script>     <script>         const messagesDiv = document.getElementById('messages');         const messageInput = document.getElementById('messageInput');         const sendButton = document.getElementById('sendButton');          const client = new CreamSocketClient({ host: 'localhost', port: 8080 });          client.connect();          // Listen for messages from the server         client.on('message', (message) => {             displayMessage(message.content);         });          // Listen for initial messages         client.on('initialMessages', (data) => {             data.messages.forEach(msg => displayMessage(msg.content));         });  
+// Send a message when the button is clicked        
+ sendButton.addEventListener('click', () => {            
+ const messageContent = messageInput.value;            
+ if (messageContent) {                 
+client.sendMessage({ content: messageContent });                
+ messageInput.value = ''; // Clear input field}});       
+   // Function to display messages         
+function displayMessage(content) {             
+const messageDiv = document.createElement('div');            
+ messageDiv.className = 'message';            
+ messageDiv.textContent = content;             
+messagesDiv.appendChild(messageDiv);             
+messagesDiv.scrollTop = messagesDiv.scrollHeight; // Scroll to the bottom  }    
+ </script> </body> </html>
 ```
 ### 4\. Create a `.env` File
 
