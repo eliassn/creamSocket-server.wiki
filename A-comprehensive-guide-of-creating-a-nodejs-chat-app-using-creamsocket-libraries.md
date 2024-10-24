@@ -130,7 +130,7 @@ You should see output indicating the server is running.
 
 ### 6\. Testing the Chat Application
 
-1.  Open your web browser and go to `http://localhost:8080`.
+1.  Open your web browser and go to `ws://localhost:8080`.
 2.  You should see the chat interface.
 3.  Open multiple tabs or windows to simulate different users connecting to the chat.
 4.  Type messages and send them. They should appear in all connected clients.
